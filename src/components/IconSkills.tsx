@@ -13,7 +13,7 @@ const IconSkills = ({
       >
          <img src={imageSrc} alt={altText} className="w-8 h-8" />
          <span
-            className={`pointer-events-none absolute bottom-full mb-2 whitespace-nowrap rounded-xl px-2 py-1 text-sm border-2 border-current ${textColor} opacity-0 transition-opacity duration-500 group-hover:opacity-100`}
+            className={`pointer-events-none absolute bottom-full z-20 mb-2 whitespace-nowrap rounded-xl bg-neutral-900 px-2.5 py-1 text-xs font-medium border border-current shadow-lg ${textColor} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
          >
             {altText}
          </span>

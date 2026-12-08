@@ -2,32 +2,55 @@
 
 import { useLanguage } from "@/contexts/LanguageContext";
 import IconSkills from "@/components/IconSkills";
-import SKILLS from "@/data/skills";
+import SKILL_CATEGORIES from "@/data/skills";
 
 const Skills = () => {
    const { t } = useLanguage();
 
    return (
-      <>
-         <h1 className="text-xl sm:text-2xl lg:text-2xl font-bold w-full max-w-4xl pt-10 mb-6 sm:mb-7 lg:mb-8 px-4 sm:px-4 lg:px-0 text-center lg:text-left">
+      <section
+         id="skills"
+         className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-0 pb-10 scroll-mt-24"
+      >
+         <h2 className="text-xl sm:text-2xl font-bold w-full pt-10 mb-6 sm:mb-7 lg:mb-8 text-center lg:text-left">
             {t("skills.title")}
-         </h1>
-         <div className="w-full px-6 sm:px-6 lg:px-0 pb-8">
-            <ul className="w-full max-w-4xl mx-auto flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-4">
-               {SKILLS.map((skill, index) => (
-                  <li key={index}>
-                     <IconSkills
-                        imageSrc={skill.icon}
-                        altText={skill.name}
-                        bg={skill.bg}
-                        border={skill.border}
-                        textColor={skill.textColor}
+         </h2>
+
+         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {SKILL_CATEGORIES.map((category) => (
+               <div
+                  key={category.key}
+                  className="flex flex-col gap-4 bg-zinc-800/40 border border-zinc-700/60 rounded-2xl p-5 hover:border-zinc-600 transition-colors duration-300"
+               >
+                  <div className="flex items-center gap-2.5">
+                     <span
+                        className={`h-2 w-2 rounded-full ${category.accent}`}
+                        aria-hidden="true"
                      />
-                  </li>
-               ))}
-            </ul>
+                     <h3 className="text-sm font-semibold tracking-wide text-neutral-300 uppercase">
+                        {t(`skills.categories.${category.key}`)}
+                     </h3>
+                  </div>
+
+                  <div className="h-px bg-zinc-700/50" />
+
+                  <ul className="flex flex-wrap justify-center gap-3">
+                     {category.skills.map((skill) => (
+                        <li key={skill.name}>
+                           <IconSkills
+                              imageSrc={skill.icon}
+                              altText={skill.name}
+                              bg={skill.bg}
+                              border={skill.border}
+                              textColor={skill.textColor}
+                           />
+                        </li>
+                     ))}
+                  </ul>
+               </div>
+            ))}
          </div>
-      </>
+      </section>
    );
 };
 
