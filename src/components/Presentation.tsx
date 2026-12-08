@@ -6,6 +6,13 @@ import SocialMedia from "@/data/socialMedia";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SocialMediaItem } from "@/types/SocialMedia";
 
+const CV_FILES: Record<string, string> = {
+   es_MX: "/cv/CV_Victor_Lopez_ES.pdf",
+   en_US: "/cv/CV_Victor_Lopez_EN.pdf",
+};
+
+const CONTACT_EMAIL = "mailto:ing.victor97@gmail.com";
+
 const PresentationStyles = {
    DivPresentation: "pt-32 md:pt-32 lg:pt-40 w-full font-sans",
    containerPresentation:
@@ -20,7 +27,8 @@ const PresentationStyles = {
 };
 
 const Presentation = () => {
-   const { t } = useLanguage();
+   const { t, language } = useLanguage();
+   const cvPath = CV_FILES[language] ?? CV_FILES.es_MX;
 
    return (
       <>
@@ -38,7 +46,55 @@ const Presentation = () => {
                   >
                      {t("presentation.description")}
                   </h2>
-                  <div className="w-full flex flex-row justify-center lg:justify-start space-x-3 sm:space-x-4 mt-4">
+
+                  {/* Botones CTA */}
+                  <div className="w-full flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                     <a
+                        href={cvPath}
+                        download
+                        className="inline-flex items-center justify-center gap-2 bg-neutral-100 text-neutral-900 font-semibold text-sm px-5 py-2.5 rounded-xl hover:bg-white transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+                     >
+                        <svg
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewBox="0 0 24 24"
+                           fill="none"
+                           stroke="currentColor"
+                           strokeWidth={2}
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           className="w-4 h-4"
+                           aria-hidden="true"
+                        >
+                           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                           <polyline points="7 10 12 15 17 10" />
+                           <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>{t("presentation.downloadCv")}</span>
+                     </a>
+
+                     <a
+                        href={CONTACT_EMAIL}
+                        className="inline-flex items-center justify-center gap-2 bg-zinc-800/70 text-neutral-200 font-medium text-sm px-5 py-2.5 rounded-xl border border-zinc-700 hover:border-zinc-500 hover:bg-zinc-800 hover:text-white transition-all duration-200 hover:-translate-y-0.5"
+                     >
+                        <svg
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewBox="0 0 24 24"
+                           fill="none"
+                           stroke="currentColor"
+                           strokeWidth={2}
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           className="w-4 h-4"
+                           aria-hidden="true"
+                        >
+                           <rect width="20" height="16" x="2" y="4" rx="2" />
+                           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                        <span>{t("presentation.contactMe")}</span>
+                     </a>
+                  </div>
+
+                  <div className="w-full flex flex-row justify-center lg:justify-start space-x-3 sm:space-x-4 mt-2">
                      {SocialMedia.map((socialMedia: SocialMediaItem) => (
                         <SocialMediaButton
                            key={socialMedia.name}

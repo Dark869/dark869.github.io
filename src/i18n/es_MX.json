@@ -1,7 +1,9 @@
 {
     "presentation": {
         "position": "Administrador de sistemas, redes y desarrollador de software.",
-        "description": "Transformo la infraestructura tradicional combinando administración de sistemas con desarrollo de software para crear soluciones eficientes."
+        "description": "Transformo la infraestructura tradicional combinando administración de sistemas con desarrollo de software para crear soluciones eficientes.",
+        "downloadCv": "Descargar CV",
+        "contactMe": "Contáctame"
     },
     "nav": {
         "home": "Inicio",

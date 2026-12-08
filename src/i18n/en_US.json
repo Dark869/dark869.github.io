@@ -1,7 +1,9 @@
 {
     "presentation": {
         "position": "Systems administrator, network administrator and software developer.",
-        "description": "I transform traditional infrastructure by combining systems administration with software development to create efficient solutions."
+        "description": "I transform traditional infrastructure by combining systems administration with software development to create efficient solutions.",
+        "downloadCv": "Download CV",
+        "contactMe": "Contact me"
     },
     "nav": {
         "home": "Home",
