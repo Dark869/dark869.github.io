@@ -18,23 +18,35 @@ const Skills = () => {
 
          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {SKILL_CATEGORIES.map((category) => (
-               <div
+               <article
                   key={category.key}
-                  className="flex flex-col gap-4 bg-zinc-800/40 border border-zinc-700/60 rounded-2xl p-5 hover:border-zinc-600 transition-colors duration-300"
+                  className="group/card relative flex flex-col gap-4 bg-zinc-800/50 border border-zinc-700/60 rounded-2xl p-5 hover:border-zinc-500/80 transition-all duration-300"
                >
-                  <div className="flex items-center gap-2.5">
-                     <span
-                        className={`h-2 w-2 rounded-full ${category.accent}`}
-                        aria-hidden="true"
-                     />
-                     <h3 className="text-sm font-semibold tracking-wide text-neutral-300 uppercase">
-                        {t(`skills.categories.${category.key}`)}
-                     </h3>
+                  <div
+                     className="absolute inset-0 rounded-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 pointer-events-none"
+                     style={{
+                        boxShadow: "inset 0 0 30px rgba(255,255,255,0.03)",
+                     }}
+                  />
+
+                  <div className="flex items-center justify-between gap-2">
+                     <div className="flex items-center gap-2.5">
+                        <span
+                           className={`h-2.5 w-2.5 rounded-full ${category.accent}`}
+                           aria-hidden="true"
+                        />
+                        <h3 className="text-sm font-semibold tracking-wide text-neutral-200 uppercase">
+                           {t(`skills.categories.${category.key}`)}
+                        </h3>
+                     </div>
+                     <span className="text-xs font-mono text-neutral-400 bg-zinc-900/60 border border-zinc-700/50 px-2 py-0.5 rounded-full">
+                        {category.skills.length}
+                     </span>
                   </div>
 
                   <div className="h-px bg-zinc-700/50" />
 
-                  <ul className="flex flex-wrap justify-center gap-3">
+                  <ul className="flex flex-wrap gap-2.5">
                      {category.skills.map((skill) => (
                         <li key={skill.name}>
                            <IconSkills
@@ -47,7 +59,7 @@ const Skills = () => {
                         </li>
                      ))}
                   </ul>
-               </div>
+               </article>
             ))}
          </div>
       </section>
