@@ -46,7 +46,7 @@ const Skills = () => {
 
                   <div className="h-px bg-zinc-700/50" />
 
-                  <ul className="flex flex-wrap gap-2.5">
+                  <ul className="flex flex-wrap justify-center items-center my-auto gap-2.5">
                      {category.skills.map((skill) => (
                         <li key={skill.name}>
                            <IconSkills
