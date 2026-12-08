@@ -25,7 +25,13 @@
         "descripption3": "Currently, I am self-studying Software Engineering to strengthen my architectural foundations. My big goal is to specialize as a DevOps engineer: I want to be the bridge that unites efficient code with robust, automated and scalable infrastructure. In addition, I am constantly learning, improving my technical English to open myself up to projects of global reach."
     },
     "skills": {
-        "title": "Skills"
+        "title": "Skills",
+        "categories": {
+            "devops": "DevOps, Cloud & Systems",
+            "backend": "Backend & Databases",
+            "frontend": "Frontend",
+            "tools": "Tools & Quality"
+        }
     },
     "footer": {
         "tagline": "Networks and Computer Services Student · Universidad Veracruzana",

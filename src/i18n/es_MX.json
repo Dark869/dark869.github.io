@@ -25,10 +25,16 @@
         "descripption3": "Actualmente, estudio Ingeniería de Software por mi cuenta para fortalecer mis bases arquitectónicas. Mi gran objetivo es especializarme como ingeniero DevOps: quiero ser el puente que une el código eficiente con una infraestructura robusta, automatizada y escalable. Además, me mantengo en constante aprendizaje, perfeccionando mi inglés técnico para abrirme a proyectos de alcance global."
     },
     "skills": {
-        "title": "Habilidades"
+        "title": "Habilidades",
+        "categories": {
+            "devops": "DevOps, Cloud y Sistemas",
+            "backend": "Backend y Bases de Datos",
+            "frontend": "Frontend",
+            "tools": "Herramientas y Calidad"
+        }
     },
     "footer": {
-        "tagline": "Estudiante de Redes y Servicios de Cómputo · Universidad Veracruzana",
+        "tagline": "Lic. en Redes y Servicios de Cómputo · Universidad Veracruzana",
         "builtBy": "Diseñado y desarrollado por",
         "builtWith": "Construido con",
         "rights": "El código fuente de esta página es de mi autoría. Los íconos utilizados pertenecen a sus respectivos autores y se usan bajo sus licencias correspondientes."
